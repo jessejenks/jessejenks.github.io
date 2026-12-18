@@ -2366,16 +2366,16 @@
             chunks.push(createSpan(input.slice(i2, i2 + 2), "instantiate-left"));
             i2++;
             start = i2 + 1;
-            break;
           }
+          break;
         case COLON:
           if (input.charCodeAt(i2 + 1) === LEQ) {
             chunks.push(createSpan(input.slice(start, i2)));
             chunks.push(createSpan(input.slice(i2, i2 + 2), "instantiate-right"));
             i2++;
             start = i2 + 1;
-            break;
           }
+          break;
         case LT:
           if (input.charCodeAt(i2 + 1) === COLON) {
             chunks.push(createSpan(input.slice(start, i2)));

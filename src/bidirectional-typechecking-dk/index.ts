@@ -63,16 +63,16 @@ function highlight(input: string, target: HTMLElement) {
                     chunks.push(createSpan(input.slice(i, i + 2), "instantiate-left"));
                     i++;
                     start = i + 1;
-                    break;
                 }
+                break;
             case COLON:
                 if (input.charCodeAt(i + 1) === LEQ) {
                     chunks.push(createSpan(input.slice(start, i)));
                     chunks.push(createSpan(input.slice(i, i + 2), "instantiate-right"));
                     i++;
                     start = i + 1;
-                    break;
                 }
+                break;
             case LT:
                 if (input.charCodeAt(i + 1) === COLON) {
                     chunks.push(createSpan(input.slice(start, i)));

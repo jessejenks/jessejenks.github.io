@@ -171,7 +171,7 @@ tags: [lambda calculus, type theory]
                         <button type="button" class="load-example">Load</button>
                         <code>(λx.x x) : (∀α.α → α) → (∀β.β → β)</code>
                     </div>
-                    <p class="description">The "<code>Ω</code>" function</p>
+                    <p class="description">The "<code>ω</code>" function</p>
                 </span>
                 <span class="row example">
                     <div class="row">
@@ -230,7 +230,7 @@ tags: [lambda calculus, type theory]
     </p>
 
     <p>
-        In the 1970s, Girard and Reynolds independently defined the System F type system and a second-order intuitionistic propositional logic respectively.
+        In the early 1970s, Girard and Reynolds independently defined the same system, now called System F. By Curry–Howard, it corresponds to second-order intuitionistic propositional logic.
         (<a href="/blog/theorem-proving-with-typescript">Read more about the equivalence of type theories and logics here</a>).
         In this type system, we can express much more complex types, like <code>∀α.(α → α)</code>. Types like this are called <strong>quantified</strong> types, and <code>∀</code> is called a <strong>universal</strong> quantifier. This is kind of like a function for types. It says given any type <code>α</code>, we &ldquo;produce&rdquo; a function type <code>α → α</code>. In other words, it's very much like the type equivalent of <code>λx. x</code>. In fact, this <em>is</em> the type of <code>λx. x</code>.
     </p>
@@ -255,13 +255,13 @@ tags: [lambda calculus, type theory]
     <h3>Damas, Hindley, and Milner</h3>
 
     <p>
-        Long before Wells' proof, the Damas-Hindley-Milner (HM) type system was developed and used in languages like ML. The HM system is a restriction of System F which allows for full type inference. Meaning a programmer write no type annotations, and yet the entire program can be completely type checked! So how did they make this practical?
+        Long before Wells' proof, the Damas-Hindley-Milner (HM) type system was developed and used in languages like ML. The HM system is a restriction of System F which allows for full type inference. Meaning a programmer writes no type annotations, and yet the entire program can be completely type checked! So how did they make this practical?
     </p>
 
     <p>
         First, since the programmer does not write annotations, there is much more control over the kinds of types that can be inferred.
         They also introduced the concept of &ldquo;let polymorphism&rdquo; where quantified types can only be introduced in expressions like
-        <code>let y = λx.x in x</code>, where the type of <code>y</code> is inferred as the quantified type <code>∀α.(α → α)</code>.
+        <code>let y = λx.x in y</code>, where the type of <code>y</code> is inferred as the quantified type <code>∀α.(α → α)</code>.
         This gives us a precise way to control how and when polymorphic types can appear.
     </p>
 
@@ -278,7 +278,7 @@ tags: [lambda calculus, type theory]
     <p>
         The syntax is basically the same, with the main difference that there are no type expressions in the syntax. Everything is inferred.
         Let expressions are also no longer just syntactic sugar as they are the primary mechanism for polymorphism.
-        Note that the the terms are using de Bruijn indices, so <code>λx.x</code> appears as <code>λ.0</code>.
+        Note that the terms are using de Bruijn indices, so <code>λx.x</code> appears as <code>λ.0</code>.
     </p>
     <div class="col hm-demo">
         <div>
@@ -351,7 +351,7 @@ tags: [lambda calculus, type theory]
     </p>
 
     <p>
-        HM can also be interpreted in this light. While any type inference system is going to trivially have only synthesis rules. But in practice, the traditional HM implementation is to gather constraints during inference, which are then &ldquo;checked&rdquo; when trying to solve those constraints through unification. A bidirectional system essentially includes this as part of the type theory directly.
+        HM can also be interpreted in this light. While any type inference system is going to trivially have only synthesis rules, in practice, the traditional HM implementations gather constraints during inference, which are then &ldquo;checked&rdquo; when trying to solve those constraints through unification. A bidirectional system essentially bakes this into the type theory directly.
     </p>
 
     <p>
@@ -434,7 +434,7 @@ tags: [lambda calculus, type theory]
 
     <p>
         In DK, we also require predicativity. But we need to be a bit more careful about distinguishing which part has which restriction.
-        The pure type synthesis mode, we also only infer prenex form.
+        In the pure type synthesis mode, we also only infer prenex form.
         But, the key difference is that we also allow arbitrary type annotations. Because we can annotate with higher-rank types, the type system as a whole can handle arbitrary types. The key restriction is in what kind of types can be substituted in for a quantified type, and what kinds of types are inferred in the absence of annotations.
     </p>
 </section>
@@ -474,7 +474,7 @@ tags: [lambda calculus, type theory]
             {% include footnotes/backlink id="dunfield-krishnaswami-2013" content=dk-2013-arxiv %}
 
             {% capture zhao-thesis %}
-                {% include link href="https://i.cs.hku.hk/~jxzhao/pdf/itp2018.pdf" content="Jinxu Zhao's Ph.D. thesis" %}.
+                {% include link href="https://i.cs.hku.hk/~bruno/thesis/JinxuZhao.pdf" content="Jinxu Zhao's Ph.D. thesis" %}.
             {% endcapture %}
             {% include footnotes/backlink id="zhao-thesis" content=zhao-thesis %}
 
